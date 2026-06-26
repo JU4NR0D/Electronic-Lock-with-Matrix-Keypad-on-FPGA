@@ -1,0 +1,89 @@
+# -------------------------------------------------------------------------- #
+#
+# Copyright (C) 2025  Altera Corporation. All rights reserved.
+# Your use of Altera Corporation's design tools, logic functions 
+# and other software and tools, and any partner logic 
+# functions, and any output files from any of the foregoing 
+# (including device programming or simulation files), and any 
+# associated documentation or information are expressly subject 
+# to the terms and conditions of the Altera Program License 
+# Subscription Agreement, the Altera Quartus Prime License Agreement,
+# the Altera IP License Agreement, or other applicable license
+# agreement, including, without limitation, that your use is for
+# the sole purpose of programming logic devices manufactured by
+# Altera and sold by Altera or its authorized distributors.  Please
+# refer to the Altera Software License Subscription Agreements 
+# on the Quartus Prime software download page.
+#
+# -------------------------------------------------------------------------- #
+#
+# Quartus Prime
+# Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
+# Date created = 22:21:48  May 28, 2026
+#
+# -------------------------------------------------------------------------- #
+#
+# Notes:
+#
+# 1) The default values for assignments are stored in the file:
+#		teclado_4x4_assignment_defaults.qdf
+#    If this file doesn't exist, see file:
+#		assignment_defaults.qdf
+#
+# 2) Intel recommends that you do not modify this file. This
+#    file is updated automatically by the Quartus Prime software
+#    and any changes you make may be lost or overwritten.
+#
+# -------------------------------------------------------------------------- #
+
+
+set_global_assignment -name FAMILY "Cyclone IV E"
+set_global_assignment -name DEVICE EP4CE6E22C8
+set_global_assignment -name TOP_LEVEL_ENTITY control_principal_servo
+set_global_assignment -name ORIGINAL_QUARTUS_VERSION 25.1STD.0
+set_global_assignment -name PROJECT_CREATION_TIME_DATE "22:21:48  MAY 28, 2026"
+set_global_assignment -name LAST_QUARTUS_VERSION "25.1std.0 Lite Edition"
+set_global_assignment -name PROJECT_OUTPUT_DIRECTORY output_files
+set_global_assignment -name MIN_CORE_JUNCTION_TEMP 0
+set_global_assignment -name MAX_CORE_JUNCTION_TEMP 85
+set_global_assignment -name ERROR_CHECK_FREQUENCY_DIVISOR 1
+set_global_assignment -name NOMINAL_CORE_SUPPLY_VOLTAGE 1.2V
+set_global_assignment -name EDA_SIMULATION_TOOL "Questa Altera FPGA (Verilog)"
+set_global_assignment -name EDA_TIME_SCALE "1 ps" -section_id eda_simulation
+set_global_assignment -name EDA_OUTPUT_DATA_FORMAT "VERILOG HDL" -section_id eda_simulation
+set_global_assignment -name EDA_GENERATE_FUNCTIONAL_NETLIST OFF -section_id eda_board_design_timing
+set_global_assignment -name EDA_GENERATE_FUNCTIONAL_NETLIST OFF -section_id eda_board_design_symbol
+set_global_assignment -name EDA_GENERATE_FUNCTIONAL_NETLIST OFF -section_id eda_board_design_signal_integrity
+set_global_assignment -name EDA_GENERATE_FUNCTIONAL_NETLIST OFF -section_id eda_board_design_boundary_scan
+set_global_assignment -name VERILOG_FILE teclado_4x4.v
+set_location_assignment PIN_73 -to tecla_detectada
+set_location_assignment PIN_28 -to filas_escaneo[0]
+set_location_assignment PIN_31 -to filas_escaneo[1]
+set_location_assignment PIN_33 -to filas_escaneo[2]
+set_location_assignment PIN_38 -to filas_escaneo[3]
+set_location_assignment PIN_30 -to columnas_entrada[0]
+set_location_assignment PIN_32 -to columnas_entrada[1]
+set_location_assignment PIN_34 -to columnas_entrada[2]
+set_location_assignment PIN_39 -to columnas_entrada[3]
+set_location_assignment PIN_80 -to codigo_binario[0]
+set_location_assignment PIN_83 -to codigo_binario[1]
+set_location_assignment PIN_84 -to codigo_binario[2]
+set_location_assignment PIN_77 -to codigo_binario[3]
+set_location_assignment PIN_23 -to clk
+set_global_assignment -name VERILOG_FILE Maquina_estados_contrasena.v
+set_global_assignment -name VERILOG_FILE control_principal_servo.v
+set_global_assignment -name PARTITION_NETLIST_TYPE SOURCE -section_id Top
+set_global_assignment -name PARTITION_FITTER_PRESERVATION_LEVEL PLACEMENT_AND_ROUTING -section_id Top
+set_global_assignment -name PARTITION_COLOR 16764057 -section_id Top
+set_instance_assignment -name WEAK_PULL_UP_RESISTOR ON -to columnas_entrada[0]
+set_instance_assignment -name WEAK_PULL_UP_RESISTOR ON -to columnas_entrada[1]
+set_instance_assignment -name WEAK_PULL_UP_RESISTOR ON -to columnas_entrada[2]
+set_instance_assignment -name WEAK_PULL_UP_RESISTOR ON -to columnas_entrada[3]
+set_instance_assignment -name WEAK_PULL_UP_RESISTOR ON -to columnas_entrada
+set_location_assignment PIN_44 -to servo_pwm
+set_location_assignment PIN_75 -to leds_progreso[0]
+set_location_assignment PIN_71 -to leds_progreso[1]
+set_location_assignment PIN_70 -to leds_progreso[2]
+set_location_assignment PIN_69 -to leds_progreso[3]
+set_global_assignment -name VERILOG_FILE control_pwm_servo.v
+set_instance_assignment -name PARTITION_HIERARCHY root_partition -to | -section_id Top
