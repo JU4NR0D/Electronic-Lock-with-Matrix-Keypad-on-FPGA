@@ -2,6 +2,8 @@
 
 A password-based electronic locking system implemented on a Cyclone IV FPGA, featuring a 4x4 matrix keypad interface, debounced key detection, shift-register password storage, FSM-based access control, and servo motor actuation — all described in Verilog.
 
+![A hand types the password on the keypad and the servo turns](Imagenes/demo.gif)
+
 ## Overview
 
 This project integrates multiple digital design concepts into a complete embedded system: keypad scanning, signal debouncing, finite state machine control, shift-register data handling, and PWM servo actuation. The system authenticates a 4-digit password entered via a 4x4 matrix keypad and unlocks a servo mechanism upon successful verification.
@@ -17,6 +19,8 @@ A matrix keypad arranges keys in rows and columns to minimize I/O pin usage. The
 3. Identifies the pressed key from the row-column combination
 
 The FPGA's 50 MHz clock is divided to ~1.5 kHz (50 MHz / 2¹⁵) for the keypad scan rate, matching the typical 1–2 kHz range required for clean mechanical debounce.
+
+<img src="Imagenes/Teclado_Matricial.jpg" width="520" alt="Rows and columns of a 4x4 matrix keypad">
 
 Each key is mapped to a 4-bit binary value:
 
@@ -72,7 +76,7 @@ The system was verified to:
 - Reset and re-lock on `*` press
 - Reject incorrect passwords (LEDs turn off, system returns to IDLE)
 
-A demo video showing the complete workflow (password entry, unlock, servo rotation, and reset) is included in the repository assets.
+Full-resolution video: [password entry and unlock](Imagenes/Contrasena_teclado_servo.mp4).
 
 ## Key Learnings
 
